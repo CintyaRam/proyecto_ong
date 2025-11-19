@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio | ONG{% endblock %}
+
+{% block content %}
+
+<!-- HERO PRINCIPAL -->
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container py-5">
+        <h1 class="display-5 fw-bold text-primary">¡Bienvenido a Nuestra ONG!</h1>
+        <p class="col-md-8 fs-5 mt-3">
+            Gestiona voluntarios y organiza eventos comunitarios fácilmente.  
+            Esta plataforma está diseñada para ayudar a mantener el orden, facilitar la coordinación y potenciar el impacto social.
+        </p>
+        <a href="{% url 'voluntario_list' %}" class="btn btn-primary btn-lg mt-3">Ver Voluntarios</a>
+        <a href="{% url 'evento_list' %}" class="btn btn-outline-primary btn-lg mt-3 ms-2">Ver Eventos</a>
+    </div>
+</div>
+
+<!-- SECCIÓN DE TARJETAS -->
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Gestión Rápida</h2>
+
+    <div class="row g-4">
+
+        <!-- Tarjeta Voluntarios -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title text-primary fw-bold">Voluntarios</h3>
+                    <p class="card-text">
+                        Administra el registro, edición y seguimiento de los voluntarios que participan en tus actividades.
+                    </p>
+                    <a href="{% url 'voluntario_list' %}" class="btn btn-primary mt-2">Gestionar Voluntarios</a>
+                    <a href="{% url 'voluntario_create' %}" class="btn btn-outline-primary mt-2">Agregar Voluntario</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta Eventos -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title text-primary fw-bold">Eventos</h3>
+                    <p class="card-text">
+                        Crea, edita y organiza eventos comunitarios con asignación de voluntarios.
+                    </p>
+                    <a href="{% url 'evento_list' %}" class="btn btn-primary mt-2">Gestionar Eventos</a>
+                    <a href="{% url 'evento_create' %}" class="btn btn-outline-primary mt-2">Crear Evento</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

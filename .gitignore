@@ -1,0 +1,49 @@
+# ---- PYTHON ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.log
+
+# ---- ENTORNO VIRTUAL ----
+venv/
+env/
+ENV/
+.venv/
+
+# ---- DJANGO ----
+*/migrations/* 
+!*/migrations/__init__.py
+
+media/
+staticfiles/
+
+# Archivos de configuración privada
+*.env
+.env
+
+# Archivos generados automáticamente
+db.sqlite3
+
+# ---- MYSQL ----
+*.sql
+
+# ---- EDITORES ----
+# VSCode
+.vscode/
+# PyCharm
+.idea/
+
+# ---- SISTEMA OPERATIVO ----
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+desktop.ini
+
+# ---- OTROS ----
+*.bak
+*.swp

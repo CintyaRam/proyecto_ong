@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Detalle de Voluntario</h2>
+
+    <p><strong>Nombre:</strong> {{ voluntario.nombre }}</p>
+    <p><strong>Email:</strong> {{ voluntario.email }}</p>
+    <p><strong>Teléfono:</strong> {{ voluntario.telefono }}</p>
+    <p><strong>Fecha Registro:</strong> {{ voluntario.fecha_registro }}</p>
+
+    <a href="{% url 'voluntario_list' %}" class="btn btn-secondary">Volver</a>
+</div>
+{% endblock %}

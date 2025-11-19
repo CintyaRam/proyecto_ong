@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-4">
+    <h2>Eventos</h2>
+
+    <a href="{% url 'evento_create' %}" class="btn btn-primary mb-3">Crear Evento</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Fecha</th>
+                <th>Voluntarios Asociados</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in eventos %}
+            <tr>
+                <td>{{ e.titulo }}</td>
+                <td>{{ e.fecha }}</td>
+                <td>
+                    {% if e.voluntarios.all %}
+                    {% for v in e.voluntarios.all %}
+                    <span class="badge bg-success">{{ v.nombre }}</span>
+                    {% endfor %}
+                    {% else %}
+                    <span class="text-muted">Sin voluntarios</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'evento_detalle' e.id %}" class="btn btn-info btn-sm">Ver</a>
+                    <a href="{% url 'evento_edit' e.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'evento_delete' e.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

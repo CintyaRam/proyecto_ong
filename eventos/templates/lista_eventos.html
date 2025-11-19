@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Eventos{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-center">Lista de Eventos</h1>
+
+<a href="{% url 'crear_evento' %}" class="mb-4 btn btn-success">Crear Evento</a>
+
+<table class="table table-hover table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for evento in Eventos %}
+        <tr>
+            <td>{{ evento.titulo }}</td>
+            <td>{{ evento.descripcion }}</td>
+            <td>{{ evento.fecha }}</td>
+            <td>
+                <a href="{% url 'editar_evento' evento.pk %}" class="btn btn-warning">Editar</a>
+                <a href="{% url 'eliminar_evento' evento.pk %}" class="btn btn-danger">Borrar</a>
+                <a href="{% url 'detalle_evento' evento.pk %}" class="btn btn-secondary">Detalle</a>
+                <!--Botones editar, borrar y detalle-->
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
